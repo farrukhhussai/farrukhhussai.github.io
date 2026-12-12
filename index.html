@@ -593,6 +593,10 @@ section > .wrap > .sec-head h2.title::after{margin:10px 0 0}
 
 .pban{--img:none}
 @media(max-width:400px){.nav-in .logo .nm .deg{display:none!important}.nav-in{gap:8px}.nav-in .logo{font-size:1rem}.nav-cta{gap:6px}.nav-cta .cv-menu summary.btn-sm{padding:7px 10px;font-size:.78rem}}
+#formMsg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.92rem;line-height:1.5}
+#formMsg.ok{background:#e7f6ee;color:#13505b;border:1px solid #9fd8b8}
+#formMsg.err{background:#fdecec;color:#b42318;border:1px solid #f4b4ae}
+#formMsg a{color:inherit;font-weight:700}
 /* PUBLICATIONS */
 .pubs{margin-top:34px}
 .pubs-h{display:flex;align-items:center;gap:10px;font-size:1.25rem;margin-bottom:14px}
@@ -1024,6 +1028,7 @@ section.alt .pub{background:#fff}
           <textarea id="cf-msg" name="message" rows="5" required></textarea>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <button type="submit" class="btn btn-primary" id="submitBtn">Send message</button>
           <div id="formMsg" role="status"></div>
         </form>
@@ -1095,27 +1100,38 @@ secs.forEach(x=>io.observe(x));
 const cvMenu = document.getElementById('cvMenu');
 document.addEventListener('click', e => { if (!cvMenu.contains(e.target)) cvMenu.removeAttribute('open'); });
 
-// Contact form (FormSubmit AJAX endpoint)
+// Contact form (FormSubmit AJAX endpoint, with timeout and email fallback)
 const form = document.getElementById('contactForm');
 const msg = document.getElementById('formMsg');
+const TO = 'f4farrukhhussain@gmail.com';
+function showMsg(ok, html){ msg.style.display='block'; msg.className = ok ? 'ok' : 'err'; msg.innerHTML = html; }
+function mailtoLink(){
+  const d = new FormData(form);
+  const sub = encodeURIComponent(d.get('_subject') || 'Message from your portfolio');
+  const body = encodeURIComponent((d.get('message') || '') + '\n\n' + (d.get('name') || '') + '\n' + (d.get('email') || ''));
+  return 'mailto:' + TO + '?subject=' + sub + '&body=' + body;
+}
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
-  btn.disabled = true; btn.textContent = 'Sending...';
+  btn.disabled = true; btn.textContent = 'Sending...'; msg.style.display = 'none';
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
-    const res = await fetch('https://formsubmit.co/ajax/f4farrukhhussain@gmail.com', {
-      method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }
+    const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+      method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, signal: ctrl.signal
     });
-    if (!res.ok) throw new Error();
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'failed');
     form.reset();
-    msg.style.display = 'block'; msg.style.color = '#13505b';
-    msg.textContent = 'Thank you. Your message has been sent.';
-    btn.textContent = 'Sent';
+    showMsg(true, '<strong>Thank you!</strong> Your message has been sent. I will reply within one working day.');
+    btn.textContent = 'Message sent';
+    setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message'; }, 6000);
   } catch (err) {
-    msg.style.display = 'block'; msg.style.color = '#b42318';
-    msg.textContent = 'Sorry, the message could not be sent. Please email f4farrukhhussain@gmail.com directly.';
+    const link = mailtoLink();
+    showMsg(false, 'Sorry, the message could not be sent right now. Please <a href="' + link + '">send it by email</a> to ' + TO + ', or message me on WhatsApp.');
     btn.disabled = false; btn.textContent = 'Send message';
-  }
+  } finally { clearTimeout(timer); }
 });
 </script>
 </body>
