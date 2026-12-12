@@ -418,6 +418,63 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
 }
 @media (prefers-reduced-motion:reduce){.socials.big .soc{animation:none}}
 
+/* ===== ROUND 3 ===== */
+.sec-head{display:flex!important;justify-content:center;align-items:center;gap:20px;margin-bottom:14px}
+.sec-head .sec-ic{width:56px;height:56px;border-radius:16px;margin:0;flex-shrink:0}
+.sec-head .sec-ic .ic{width:26px;height:26px}
+.sec-txt{text-align:center}
+section > .wrap > .sec-head .eyebrow{text-align:left;margin:0 0 2px}
+section > .wrap > .sec-head h2.title{text-align:left;margin:0}
+section > .wrap > .sec-head h2.title::after{margin:10px 0 0}
+/* hero 3D photo */
+.hero{padding:72px 0 76px}
+.hero-grid{grid-template-columns:1fr 380px;gap:64px}
+.photo-3d{position:relative;perspective:1100px;transform-style:preserve-3d}
+.photo-3d .photo{position:relative;z-index:2;border:none;border-radius:18px;transform:rotateY(-14deg) rotateX(4deg) translateZ(0);box-shadow:1px 1px 0 rgba(255,255,255,.25) inset,-26px 34px 60px -14px rgba(0,0,0,.65),-6px 8px 0 -1px #0e2b52,-10px 14px 0 -2px #ffd16655;transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:pfloat 6s ease-in-out infinite}
+.p3d-back{position:absolute;inset:22px -18px -18px 22px;border-radius:20px;background:linear-gradient(145deg,#ffd166,#f0a500 45%,#1565c0);transform:rotateY(-14deg) rotateX(4deg) translateZ(-60px);opacity:.85;filter:blur(.3px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.photo-3d:hover .photo{transform:rotateY(0) rotateX(0)}
+.p3d-tag{position:absolute;z-index:3;left:-22px;bottom:34px;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:12px;background:rgba(255,255,255,.96);color:var(--navy);font-weight:700;font-size:.88rem;box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
+@keyframes pfloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+/* contact */
+.t3d.violet{background:linear-gradient(145deg,#a99cff,#6d5cf5 55%,#4330c9);--edge:#33249c}
+.socials.pro{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.socials.pro .soc{width:auto;height:46px;border-radius:12px;justify-content:flex-start;gap:10px;padding:0 12px;color:#fff;font-weight:600;font-size:.88rem;animation:none}
+.socials.pro .soc .si{display:inline-flex;align-items:center;justify-content:center;width:26px}
+.socials.pro .soc .ic{width:19px;height:19px}.socials.pro .soc .kag{font-size:18px}
+.socials.pro .soc:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.contact-card .socials.pro{margin-top:0}
+/* certs: text first */
+.cert.txt,.cert.member{flex-direction:row;align-items:flex-start;gap:14px;padding:18px 20px}
+.cert.txt::before{content:'';flex-shrink:0;width:38px;height:38px;border-radius:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='m8.5 14-1.5 8 5-3 5 3-1.5-8'/%3E%3C/svg%3E") center/20px no-repeat,linear-gradient(145deg,#4f9cf0,#1565c0 55%,#0d3f86);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 4px 0 -1px #0b326b,0 8px 14px -6px rgba(10,31,60,.45)}
+.cert.award.txt::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v6a4 4 0 0 1-8 0z'/%3E%3Cpath d='M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 14v4M8 21h8'/%3E%3C/svg%3E") center/20px no-repeat,linear-gradient(145deg,#ffd166,#f0a500 55%,#c27c00);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 4px 0 -1px #9a6200,0 8px 14px -6px rgba(10,31,60,.45)}
+.cert .cert-body{padding:0}
+.cert b{font-size:.97rem}
+.cert .cert-links{padding-top:8px;gap:14px}
+.cert-open{font-size:.82rem;font-weight:600}
+.cert-verify{font-size:.82rem}
+.cert .t3d.sm{animation:none;width:38px;height:38px;border-radius:11px;flex-shrink:0;display:flex!important;color:#fff}
+.cert .t3d.sm .ic{width:19px;height:19px}
+.cert.member{animation:none}
+.cert.award{border-left:3px solid var(--gold)}
+/* 3D projects */
+.proj{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 0 #e6ebf2,0 4px 0 #dbe2ec,0 6px 0 #d0d8e4,0 22px 34px -14px rgba(10,31,60,.35)}
+.proj.elec{box-shadow:0 2px 0 #f2d48b,0 4px 0 #e9c46a,0 6px 0 #d9a93a,0 22px 34px -14px rgba(10,31,60,.35)}
+.proj.ai{box-shadow:0 2px 0 #c9c2ff,0 4px 0 #b0a6ff,0 6px 0 #8f82f5,0 22px 34px -14px rgba(10,31,60,.35)}
+.proj.kgl{box-shadow:0 2px 0 #a9e6ff,0 4px 0 #7fd6fb,0 6px 0 #45bdf0,0 22px 34px -14px rgba(10,31,60,.35)}
+.proj:hover{box-shadow:0 2px 0 #e6ebf2,0 4px 0 #dbe2ec,0 6px 0 #d0d8e4,0 34px 50px -16px rgba(10,31,60,.5)!important}
+.proj .pban .bi{transform:translateZ(40px)}
+.proj h4{transform:translateZ(20px)}
+.proj-grid{perspective:1000px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.photo-3d{max-width:260px;order:-1;margin:0 auto 10px}.p3d-tag{left:-10px}}
+@media(max-width:640px){.socials.pro{grid-template-columns:repeat(2,1fr)}.sec-head{gap:12px}.sec-head .sec-ic{width:46px;height:46px;border-radius:13px}.sec-head .sec-ic .ic{width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){.photo-3d .photo{animation:none}}
+
+.gban{box-shadow:0 2px 0 #1b3a66,0 4px 0 #16325a,0 6px 0 #102849,0 28px 44px -16px rgba(10,31,60,.55);transform:perspective(1400px) rotateX(2deg);transform-origin:top}
+.gban.ai{box-shadow:0 2px 0 #4a3fb0,0 4px 0 #3c3396,0 6px 0 #2e277a,0 28px 44px -16px rgba(30,27,75,.55)}
+.gban .gb-ic{position:absolute!important;right:44px;top:50%;width:96px;height:96px;border-radius:26px;transform:translateY(-50%) perspective(400px) rotateY(-18deg) rotateX(10deg);animation:gbf 4s ease-in-out infinite}
+.gban .gb-ic .ic{width:46px;height:46px}
+@keyframes gbf{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@media(max-width:640px){.gban .gb-ic{display:none}}
 /* RESPONSIVE */
 @media(max-width:980px){
   .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 0}
@@ -513,9 +570,9 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   </div>
 </nav>
 
-<header class="hero hero-split" id="top">
-  <div class="hero-photo"><img src="assets/img/farrukh-hussain.jpg" alt="Portrait of Farrukh Hussain" width="640" height="800" fetchpriority="high"></div>
-  <div class="hero-text">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
       <div class="tags-row">
         <span class="pill"><span class="dot"></span>Open to engineering roles worldwide</span>
         <span class="pill">Seeking MASc / PhD research position</span>
@@ -528,6 +585,12 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
         <a href="mailto:f4farrukhhussain@gmail.com" class="btn btn-ghost">Email me</a>
       </div>
       <div class="live-badge"><span class="pulse"></span>Open to relocation<span class="lb-sep"></span><span class="lb-sub">Available immediately</span></div>
+    </div>
+    <div class="photo-3d">
+      <div class="p3d-back"></div>
+      <img src="assets/img/farrukh-hussain.jpg" alt="Portrait of Farrukh Hussain" class="photo" width="640" height="800" fetchpriority="high">
+      <div class="p3d-tag"><span class="pulse"></span>MEng &middot; 10+ yrs</div>
+    </div>
   </div>
 </header>
 
@@ -547,8 +610,10 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic blue" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-user"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">About</div>
     <h2 class="title">Field engineer, now working with data</h2>
+    </div>
     </div>
     <div class="two">
       <div class="card">
@@ -580,8 +645,10 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic violet" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-flask"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">For prospective supervisors</div>
     <h2 class="title">Research interests</h2>
+    </div>
     </div>
     <p class="intro">I want to research safe and fast-adapting reinforcement learning for building energy management: controllers that respect real equipment limits, models fitted to real BMS data, and validation that goes from simulation to hardware in the loop.</p>
     <div class="research-grid">
@@ -625,10 +692,12 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic blue" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-brief"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">Career</div>
     <h2 class="title">Professional experience</h2>
     </div>
-    <p class="intro">Ten years across building services consulting and continuous-process manufacturing in Pakistan.</p>
+    </div>
+    <p class="intro">10+ years across building services consulting and continuous-process manufacturing in Pakistan.</p>
 
     <div class="job">
       <div class="job-meta">
@@ -640,11 +709,15 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
       <div>
         <h3>Electrical Engineer (Consultant)</h3>
         <ul>
-          <li>Designed MV and LV power distribution for commercial, institutional, industrial and hospitality buildings, from concept to construction drawings</li>
-          <li>Prepared load calculations, load schedules, cable sizing, single-line diagrams and AutoCAD layouts, and reviewed protection coordination</li>
-          <li>Specified protection, lighting, standby generation, fire alarm, CCTV and communication systems, and integrated BMS interfaces with the HVAC team</li>
-          <li>Wrote technical specifications, BOQs and tender documents; raised and resolved RFIs with architects, contractors and client representatives</li>
-          <li>Supported testing, commissioning and handover with verification records and as-built documentation</li>
+          <li>Designed electrical service and distribution systems for industrial, institutional, commercial and hospitality projects, carrying out feeder sizing, overcurrent protection selection, load analysis and fault calculations to support safe, code-compliant low and medium voltage systems.</li>
+          <li>Carried electrical design packages from initial assessment through construction issue, keeping drawings, specifications and reports in line with client requirements and project schedules.</li>
+          <li>Designed indoor and outdoor lighting systems and specified fire alarm, exit and emergency lighting as part of building life safety packages; integrated BMS interfaces with the HVAC team.</li>
+          <li>Prepared design specifications, BOQs and equipment specification packages for electrical distribution systems across industrial, institutional and commercial projects.</li>
+          <li>Checked contractor and supplier submissions against project specifications as part of tender evaluation, and prepared contract documents to support that evaluation.</li>
+          <li>Supervised and inspected installation and operation of electrical systems, checking workmanship against specifications, resolving non-conformances on site and signing off completed work.</li>
+          <li>Investigated electrical failures using a logical diagnostic approach across schematics, wiring diagrams and test data to identify root cause and recommend corrective action.</li>
+          <li>Coordinated with civil, structural, mechanical and telecommunications teams and contractors to resolve design interface conflicts and respond to RFIs during construction, contributing to on-time delivery of complex projects.</li>
+          <li>Managed full electrical drawing production in AutoCAD from concept through as-built, covering single-line diagrams, schematics, wiring diagrams and panel layouts.</li>
         </ul>
         <div class="chips"><span class="chip">MV/LV design</span><span class="chip">Load schedules</span><span class="chip">Protection</span><span class="chip">AutoCAD Electrical</span><span class="chip">BMS</span><span class="chip">BOQ &amp; tenders</span></div>
       </div>
@@ -659,11 +732,14 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
       <div>
         <h3>Electrical &amp; Instrumentation Engineer</h3>
         <ul>
-          <li>Took part in the upgrade of the integrated process control system and AC/DC drives on line 1186 with Br&uuml;ckner Servtec GmbH, Germany (Nov&ndash;Dec 2015)</li>
-          <li>Diagnosed and maintained Siemens S5/S7 PLCs, SIMOREG DC converters, inverters, MCCs and plant networks in a continuous 24/7 process</li>
-          <li>Improved plant power factor from 0.78 to 0.96 through capacitor bank integration and reactive power compensation</li>
-          <li>Installed and automated a film thickness gauge scanner; calibrated pressure, flow, level and temperature instruments and maintained P&amp;IDs and loop diagrams</li>
-          <li>Led technicians through planned shutdowns and breakdowns, with zero unplanned production shutdowns over 4.5 years</li>
+          <li>Designed, installed, maintained, programmed and troubleshot electrical machinery, industrial automation, data acquisition systems and communication infrastructure for a continuous manufacturing facility, working closely with maintenance and operations teams and maintaining zero unplanned shutdowns over four and a half years.</li>
+          <li>Took part in the upgrade of the integrated process control (IPC) system and DC drives of line 1186 MAC with Br&uuml;ckner ServTec GmbH, Germany (Nov &ndash; Dec 2015), and received a certificate of appreciation from Br&uuml;ckner for performance and knowledge of the electrical system.</li>
+          <li>Developed, configured and commissioned Siemens S5/S7 and Allen-Bradley PLC and HMI applications, including alarms, interlocks, permissives and sequencing from P&amp;IDs and control narratives, with I/O verification, loop commissioning and FAT and SAT testing.</li>
+          <li>Configured and maintained SCADA and HMI systems (WinCC, Allen-Bradley), SIMOREG DC converters, inverters and plant communication networks for real-time monitoring and control of production equipment.</li>
+          <li>Delivered a capacitor bank system from feasibility analysis through equipment specification and commissioning, improving plant power factor from 0.78 to 0.96.</li>
+          <li>Installed and maintained motor starters including star-delta, variable frequency drives, plant grounding and earthing systems and cable tray across the facility; installed and automated a film thickness gauge scanner.</li>
+          <li>Supervised instrumentation and electrical technicians during scheduled and emergency repairs, assigning work, enforcing lockout and tagout procedures and coaching the team on safe operation standards.</li>
+          <li>Maintained as-built documentation, P&amp;IDs, wiring diagrams and calibration records for pressure, temperature, flow and level instruments in AutoCAD and MS Office.</li>
         </ul>
         <div class="chips"><span class="chip">Siemens S5/S7</span><span class="chip">SIMOREG DC drives</span><span class="chip">SCADA/HMI</span><span class="chip">Instrumentation</span><span class="chip">Power factor correction</span></div>
       </div>
@@ -671,8 +747,8 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
 
     <h3 class="sub"><span class="sub-ic amber sm" aria-hidden="true"><svg class="ic"><use href="#i-trophy"/></svg></span>Recognition</h3>
     <div class="cert-grid award-grid">
-      <div class="cert award has-thumb"><a class="cert-thumb" href="assets/certificates/bruckner-servtec-appreciation-2015.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Br&uuml;ckner Servtec GmbH (Germany)"><img src="assets/certificates/thumbs/bruckner-servtec-appreciation-2015.jpg" alt="Br&uuml;ckner Servtec GmbH (Germany) certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Certificate of Appreciation, Br&uuml;ckner Servtec GmbH (Germany)</b><span>For work on the upgrade of the IPC system and DC drives, line 1186, Plastiflex Films. Dec 2015.</span><div class="cert-links"><a class="cert-open" href="assets/certificates/bruckner-servtec-appreciation-2015.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a></div></div></div>
-      <div class="cert award has-thumb"><a class="cert-thumb" href="assets/certificates/ismail-industries-appreciation-2014-15.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Ismail Industries Limited"><img src="assets/certificates/thumbs/ismail-industries-appreciation-2014-15.jpg" alt="Ismail Industries Limited certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Certificate of Appreciation, Ismail Industries Limited</b><span>For dedication and commitment during 2014&ndash;15, presented by the Chairman and CEO.</span><div class="cert-links"><a class="cert-open" href="assets/certificates/ismail-industries-appreciation-2014-15.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a></div></div></div>
+      <div class="cert award txt"><div class="cert-body"><b>Certificate of Appreciation, Br&uuml;ckner Servtec GmbH (Germany)</b><span>For work on the upgrade of the IPC system and DC drives, line 1186, Plastiflex Films. Dec 2015.</span><div class="cert-links"><a class="cert-open" href="assets/certificates/bruckner-servtec-appreciation-2015.pdf" target="_blank" rel="noopener">View certificate &#8599;</a></div></div></div>
+      <div class="cert award txt"><div class="cert-body"><b>Certificate of Appreciation, Ismail Industries Limited</b><span>For dedication and commitment during 2014&ndash;15, presented by the Chairman and CEO.</span><div class="cert-links"><a class="cert-open" href="assets/certificates/ismail-industries-appreciation-2014-15.pdf" target="_blank" rel="noopener">View certificate &#8599;</a></div></div></div>
     </div>
   </div>
 </section>
@@ -682,12 +758,14 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic amber" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-layers"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">Portfolio</div>
     <h2 class="title">Projects</h2>
     </div>
+    </div>
     <p class="intro">Sixteen open-source projects with runnable Python code, plus academic work. Results come from the code and data in each repository.</p>
 
-    <div class="gban elec"><span class="tag">Electrical engineering</span><h3>Electrical engineering &times; AI</h3><p>Ten projects that apply machine learning to power systems, protection, automation and MEP design. <a href="https://github.com/farrukhhussai/electrical-ai-projects" target="_blank" rel="noopener">Browse the repository &rarr;</a></p></div>
+    <div class="gban elec"><span class="gb-ic t3d amber" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span><span class="tag">Electrical engineering</span><h3>Electrical engineering &times; AI</h3><p>Ten projects that apply machine learning to power systems, protection, automation and MEP design. <a href="https://github.com/farrukhhussai/electrical-ai-projects" target="_blank" rel="noopener">Browse the repository &rarr;</a></p></div>
     <div class="proj-grid">
       <div class="proj elec"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-bolt"/></svg></span>Power transformers</div><h4>Transformer fault diagnosis from dissolved gas analysis</h4><p>IEC 60599 ratios and Duval Triangle features with a Random Forest, compared against the rule-based IEC method.</p><div class="result">92% accuracy vs 53% for IEC ratio rules</div><div class="proj-foot"><div class="chips"><span class="chip">Random Forest</span><span class="chip">IEC 60599</span></div><a class="code-link" href="https://github.com/farrukhhussai/electrical-ai-projects/tree/main/01-transformer-dga-fault-diagnosis" target="_blank" rel="noopener">View code &rarr;</a></div></div>
       <div class="proj elec"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-gear"/></svg></span>Rotating machines</div><h4>Induction motor predictive maintenance from vibration</h4><p>FFT and time-domain features classify unbalance, misalignment, bearing defects and looseness, including early-stage faults.</p><div class="result">97% fault classification accuracy</div><div class="proj-foot"><div class="chips"><span class="chip">FFT</span><span class="chip">Gradient Boosting</span></div><a class="code-link" href="https://github.com/farrukhhussai/electrical-ai-projects/tree/main/02-motor-predictive-maintenance" target="_blank" rel="noopener">View code &rarr;</a></div></div>
@@ -701,7 +779,7 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
       <div class="proj elec"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-pen"/></svg></span>MEP design</div><h4>MEP electrical design automation</h4><p>Load schedule to breaker selection, IEC 60364-5-52 cable sizing with derating, voltage drop checks, transformer and generator sizing, and an Excel BOQ.</p><div class="result">Hours of manual sizing reduced to seconds</div><div class="proj-foot"><div class="chips"><span class="chip">IEC 60364</span><span class="chip">Cable sizing</span></div><a class="code-link" href="https://github.com/farrukhhussai/electrical-ai-projects/tree/main/10-mep-electrical-design-automation" target="_blank" rel="noopener">View code &rarr;</a></div></div>
     </div>
 
-    <div class="gban ai"><span class="tag">Artificial intelligence</span><h3>Data science &amp; machine learning</h3><p>Computer vision, classification, clustering and forecasting. <a href="https://github.com/farrukhhussai/data-science-ml-projects" target="_blank" rel="noopener">Browse the repository &rarr;</a></p></div>
+    <div class="gban ai"><span class="gb-ic t3d violet" aria-hidden="true"><svg class="ic"><use href="#i-net"/></svg></span><span class="tag">Artificial intelligence</span><h3>Data science &amp; machine learning</h3><p>Computer vision, classification, clustering and forecasting. <a href="https://github.com/farrukhhussai/data-science-ml-projects" target="_blank" rel="noopener">Browse the repository &rarr;</a></p></div>
     <div class="proj-grid">
       <div class="proj ai"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-eye"/></svg></span>Computer vision</div><h4>Real-time gender and age detection</h4><p>Face detection with OpenCV DNN and CNN models predicting gender and eight age groups on images, video and webcam. Capstone project, NED University, 2022.</p><div class="proj-foot"><div class="chips"><span class="chip">CNN</span><span class="chip">OpenCV</span></div><a class="code-link" href="https://github.com/farrukhhussai/data-science-ml-projects/tree/main/01-gender-age-detection" target="_blank" rel="noopener">View code &rarr;</a></div></div>
       <div class="proj ai"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-net"/></svg></span>Classification</div><h4>Customer churn prediction</h4><p>Preprocessing pipeline, three-model comparison and a decision threshold chosen by business cost rather than accuracy.</p><div class="result">15.9% retention-cost saving</div><div class="proj-foot"><div class="chips"><span class="chip">scikit-learn</span></div><a class="code-link" href="https://github.com/farrukhhussai/data-science-ml-projects/tree/main/02-customer-churn-prediction" target="_blank" rel="noopener">View code &rarr;</a></div></div>
@@ -745,8 +823,10 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic violet" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-gear"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">Skills</div>
     <h2 class="title">Technical skills</h2>
+    </div>
     </div>
     <div class="skills-grid" style="margin-top:28px">
       <div class="skill-group"><h4>Power systems &amp; electrical design</h4><div class="chips"><span class="chip">MV/LV distribution design</span><span class="chip">Load calculations</span><span class="chip">Cable sizing &amp; voltage drop</span><span class="chip">Protection coordination</span><span class="chip">Single-line diagrams</span><span class="chip">Switchgear &amp; transformers</span><span class="chip">Reactive power compensation</span><span class="chip">Standby generation</span><span class="chip">Lighting &amp; fire alarm</span><span class="chip">Energy storage</span></div></div>
@@ -762,8 +842,10 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic blue" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-cap"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">Qualifications</div>
     <h2 class="title">Education</h2>
+    </div>
     </div>
     <div style="margin-top:28px">
       <div class="edu">
@@ -782,17 +864,17 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
 
     <h3 class="sub"><span class="sub-ic amber" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-award"/></svg></span>Certifications &amp; membership</h3>
     <div class="cert-grid">
-      <div class="cert member"><div class="cert-thumb badge amber-panel"><span class="t3d amber"><svg class="ic"><use href="#i-award"/></svg></span></div><div class="cert-body"><b>Registered Engineer</b><span>Pakistan Engineering Council &middot; PEC/ELECTRO/19926 &middot; 2013 &ndash; Present</span><div class="cert-links"><span class="cert-tag">Active membership</span></div></div></div>
-      <div class="cert member"><div class="cert-thumb badge blue-panel"><span class="t3d blue"><svg class="ic"><use href="#i-net"/></svg></span></div><div class="cert-body"><b>IEEE Member</b><span>Institute of Electrical and Electronics Engineers &middot; 2021 &ndash; Present</span><div class="cert-links"><span class="cert-tag">Active membership</span></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/avr-microcontroller-star-engineering-2011.pdf" target="_blank" rel="noopener" aria-label="Open certificate: AVR Microcontroller Programming and Interfacing"><img src="assets/certificates/thumbs/avr-microcontroller-star-engineering-2011.jpg" alt="AVR Microcontroller Programming and Interfacing certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>AVR Microcontroller Programming and Interfacing</b><span>Star Engineering, Karachi &middot; Oct 2011 &middot; 2 months</span><div class="cert-links"><a class="cert-open" href="assets/certificates/avr-microcontroller-star-engineering-2011.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/coursera-electric-power-systems.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Electric Power Systems"><img src="assets/certificates/thumbs/coursera-electric-power-systems.jpg" alt="Electric Power Systems certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Electric Power Systems</b><span>University at Buffalo (SUNY), Coursera &middot; Apr 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-electric-power-systems.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a> <a class="cert-verify" href="https://coursera.org/verify/SC9C5C3M8E9X" target="_blank" rel="noopener">Verify online</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/coursera-intro-power-electronics.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Introduction to Power Electronics"><img src="assets/certificates/thumbs/coursera-intro-power-electronics.jpg" alt="Introduction to Power Electronics certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Introduction to Power Electronics</b><span>University of Colorado Boulder, Coursera &middot; Apr 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-intro-power-electronics.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a> <a class="cert-verify" href="https://coursera.org/verify/PZ7454RJH8N7" target="_blank" rel="noopener">Verify online</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/coursera-machine-learning-for-all.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Machine Learning for All"><img src="assets/certificates/thumbs/coursera-machine-learning-for-all.jpg" alt="Machine Learning for All certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Machine Learning for All</b><span>University of London, Coursera &middot; Mar 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-machine-learning-for-all.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a> <a class="cert-verify" href="https://coursera.org/verify/ZTZV7ASJNQUQ" target="_blank" rel="noopener">Verify online</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/coursera-tensorflow-ai-ml-dl.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Introduction to TensorFlow for AI, ML and Deep Learning"><img src="assets/certificates/thumbs/coursera-tensorflow-ai-ml-dl.jpg" alt="Introduction to TensorFlow for AI, ML and Deep Learning certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Introduction to TensorFlow for AI, ML and Deep Learning</b><span>DeepLearning.AI, Coursera &middot; Jun 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-tensorflow-ai-ml-dl.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a> <a class="cert-verify" href="https://coursera.org/verify/25CNRUGR5SUT" target="_blank" rel="noopener">Verify online</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/coursera-ai-for-everyone.pdf" target="_blank" rel="noopener" aria-label="Open certificate: AI For Everyone"><img src="assets/certificates/thumbs/coursera-ai-for-everyone.jpg" alt="AI For Everyone certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>AI For Everyone</b><span>DeepLearning.AI, Coursera &middot; Nov 2022</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-ai-for-everyone.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a> <a class="cert-verify" href="https://coursera.org/verify/HAXZ5NQ4QP9V" target="_blank" rel="noopener">Verify online</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/coursera-crash-course-python.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Crash Course on Python"><img src="assets/certificates/thumbs/coursera-crash-course-python.jpg" alt="Crash Course on Python certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Crash Course on Python</b><span>Google, Coursera &middot; May 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-crash-course-python.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a> <a class="cert-verify" href="https://coursera.org/verify/KBYLEVXQC8M7" target="_blank" rel="noopener">Verify online</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/electrical-design-high-rise-sdc-2019.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Electrical Design for High-Rise Buildings"><img src="assets/certificates/thumbs/electrical-design-high-rise-sdc-2019.jpg" alt="Electrical Design for High-Rise Buildings certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Electrical Design for High-Rise Buildings</b><span>Skill Development Council Karachi &middot; Jul 2019 &middot; 27 hours</span><div class="cert-links"><a class="cert-open" href="assets/certificates/electrical-design-high-rise-sdc-2019.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a></div></div></div>
-      <div class="cert has-thumb"><a class="cert-thumb" href="assets/certificates/power-distribution-planning-sdc-2019.pdf" target="_blank" rel="noopener" aria-label="Open certificate: Power Distribution System Planning (11 kV / 440 V)"><img src="assets/certificates/thumbs/power-distribution-planning-sdc-2019.jpg" alt="Power Distribution System Planning (11 kV / 440 V) certificate" loading="lazy" width="520" height="368"><span class="view"><svg class="ic"><use href="#i-eye"/></svg>View certificate</span></a><div class="cert-body"><b>Power Distribution System Planning (11 kV / 440 V)</b><span>Skill Development Council Karachi &middot; Jul 2019 &middot; 27 hours</span><div class="cert-links"><a class="cert-open" href="assets/certificates/power-distribution-planning-sdc-2019.pdf" target="_blank" rel="noopener">Open PDF &rarr;</a></div></div></div>
+      <div class="cert member"><span class="t3d sm amber"><svg class="ic"><use href="#i-award"/></svg></span><div class="cert-body"><b>Registered Engineer</b><span>Pakistan Engineering Council &middot; PEC/ELECTRO/19926 &middot; 2013 &ndash; Present</span><div class="cert-links"><span class="cert-tag">Active membership</span></div></div></div>
+      <div class="cert member"><span class="t3d sm blue"><svg class="ic"><use href="#i-net"/></svg></span><div class="cert-body"><b>IEEE Member</b><span>Institute of Electrical and Electronics Engineers &middot; 2021 &ndash; Present</span><div class="cert-links"><span class="cert-tag">Active membership</span></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>AVR Microcontroller Programming and Interfacing</b><span>Star Engineering, Karachi &middot; Oct 2011 &middot; 2 months</span><div class="cert-links"><a class="cert-open" href="assets/certificates/avr-microcontroller-star-engineering-2011.pdf" target="_blank" rel="noopener">View certificate &#8599;</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Electric Power Systems</b><span>University at Buffalo (SUNY), Coursera &middot; Apr 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-electric-power-systems.pdf" target="_blank" rel="noopener">View certificate &#8599;</a> <a class="cert-verify" href="https://coursera.org/verify/SC9C5C3M8E9X" target="_blank" rel="noopener">Verify online</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Introduction to Power Electronics</b><span>University of Colorado Boulder, Coursera &middot; Apr 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-intro-power-electronics.pdf" target="_blank" rel="noopener">View certificate &#8599;</a> <a class="cert-verify" href="https://coursera.org/verify/PZ7454RJH8N7" target="_blank" rel="noopener">Verify online</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Machine Learning for All</b><span>University of London, Coursera &middot; Mar 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-machine-learning-for-all.pdf" target="_blank" rel="noopener">View certificate &#8599;</a> <a class="cert-verify" href="https://coursera.org/verify/ZTZV7ASJNQUQ" target="_blank" rel="noopener">Verify online</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Introduction to TensorFlow for AI, ML and Deep Learning</b><span>DeepLearning.AI, Coursera &middot; Jun 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-tensorflow-ai-ml-dl.pdf" target="_blank" rel="noopener">View certificate &#8599;</a> <a class="cert-verify" href="https://coursera.org/verify/25CNRUGR5SUT" target="_blank" rel="noopener">Verify online</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>AI For Everyone</b><span>DeepLearning.AI, Coursera &middot; Nov 2022</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-ai-for-everyone.pdf" target="_blank" rel="noopener">View certificate &#8599;</a> <a class="cert-verify" href="https://coursera.org/verify/HAXZ5NQ4QP9V" target="_blank" rel="noopener">Verify online</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Crash Course on Python</b><span>Google, Coursera &middot; May 2023</span><div class="cert-links"><a class="cert-open" href="assets/certificates/coursera-crash-course-python.pdf" target="_blank" rel="noopener">View certificate &#8599;</a> <a class="cert-verify" href="https://coursera.org/verify/KBYLEVXQC8M7" target="_blank" rel="noopener">Verify online</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Electrical Design for High-Rise Buildings</b><span>Skill Development Council Karachi &middot; Jul 2019 &middot; 27 hours</span><div class="cert-links"><a class="cert-open" href="assets/certificates/electrical-design-high-rise-sdc-2019.pdf" target="_blank" rel="noopener">View certificate &#8599;</a></div></div></div>
+      <div class="cert txt"><div class="cert-body"><b>Power Distribution System Planning (11 kV / 440 V)</b><span>Skill Development Council Karachi &middot; Jul 2019 &middot; 27 hours</span><div class="cert-links"><a class="cert-open" href="assets/certificates/power-distribution-planning-sdc-2019.pdf" target="_blank" rel="noopener">View certificate &#8599;</a></div></div></div>
     </div>
   </div>
 </section>
@@ -802,8 +884,10 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
   <div class="wrap">
     <div class="sec-head">
     <div class="sec-ic amber" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-send"/></svg></div>
+    <div class="sec-txt">
     <div class="eyebrow">Contact</div>
     <h2 class="title">Get in touch</h2>
+    </div>
     </div>
     <p class="intro">For engineering roles, research positions or collaboration, email is the fastest way to reach me.</p>
     <div class="contact-grid">
@@ -813,9 +897,10 @@ nav .btn-primary:hover{background:linear-gradient(180deg,#ffe08a,#f5b000)}
         <ul class="cc-list">
           <li><a href="mailto:f4farrukhhussain@gmail.com"><span class="t3d blue"><svg class="ic"><use href="#i-mail"/></svg></span><span><span class="lbl">Email</span><span class="val">f4farrukhhussain@gmail.com</span></span></a></li>
           <li><a href="tel:+923172000933"><span class="t3d teal"><svg class="ic"><use href="#i-phone"/></svg></span><span><span class="lbl">Phone</span><span class="val">+92 317 200 0933</span></span></a></li>
+          <li><div><span class="t3d violet"><svg class="ic"><use href="#i-globe"/></svg></span><span><span class="lbl">English proficiency</span><span class="val">IELTS &middot; CLB 9 (Canadian Language Benchmark)</span></span></div></li>
         </ul>
         <div class="follow">Connect with me</div>
-        <div class="socials big"><a class="soc" href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic f"><use href="#b-linkedin"/></svg></a><a class="soc" href="https://github.com/farrukhhussai" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic f"><use href="#b-github"/></svg></a><a class="soc" href="https://www.kaggle.com/farrukhhussai" target="_blank" rel="noopener" aria-label="Kaggle" title="Kaggle"><span class="kag">k</span></a><a class="soc" href="https://x.com/FarrukhHussai17" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg class="ic f"><use href="#b-x"/></svg></a><a class="soc" href="https://instagram.com/farrukh_hussain_here/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ic f"><use href="#b-instagram"/></svg></a><a class="soc" href="https://wa.me/923172000933" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="ic f"><use href="#b-whatsapp"/></svg></a></div>
+        <div class="socials pro"><a class="soc" href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="si"><svg class="ic f"><use href="#b-linkedin"/></svg></span><span class="sl">LinkedIn</span></a><a class="soc" href="https://github.com/farrukhhussai" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><span class="si"><svg class="ic f"><use href="#b-github"/></svg></span><span class="sl">GitHub</span></a><a class="soc" href="https://www.kaggle.com/farrukhhussai" target="_blank" rel="noopener" aria-label="Kaggle" title="Kaggle"><span class="si"><span class="kag">k</span></span><span class="sl">Kaggle</span></a><a class="soc" href="https://x.com/FarrukhHussai17" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><span class="si"><svg class="ic f"><use href="#b-x"/></svg></span><span class="sl">X (Twitter)</span></a><a class="soc" href="https://instagram.com/farrukh_hussain_here/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span class="si"><svg class="ic f"><use href="#b-instagram"/></svg></span><span class="sl">Instagram</span></a><a class="soc" href="https://wa.me/923172000933" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><span class="si"><svg class="ic f"><use href="#b-whatsapp"/></svg></span><span class="sl">WhatsApp</span></a></div>
       </div>
       <div class="card form-card"><h3>Send a message</h3><p class="fc-sub">I usually reply within one working day.</p>
         <form class="form" id="contactForm" action="https://formsubmit.co/f4farrukhhussain@gmail.com" method="POST">
@@ -879,7 +964,7 @@ if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.mat
     c.addEventListener('mousemove', e => {
       const r = c.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      c.style.transform = `translateY(-4px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+      c.style.transform = `translateY(-4px) rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg)`;
     });
     c.addEventListener('mouseleave', () => { c.style.transform = ''; });
   });
