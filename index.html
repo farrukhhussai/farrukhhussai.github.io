@@ -1129,7 +1129,15 @@ form.addEventListener('submit', async e => {
     setTimeout(() => { btn.disabled = false; btn.textContent = 'Send message'; }, 6000);
   } catch (err) {
     const link = mailtoLink();
-    showMsg(false, 'Sorry, the message could not be sent right now. Please <a href="' + link + '">send it by email</a> to ' + TO + ', or message me on WhatsApp.');
+    const why = String(err && err.message || '');
+    console.warn('Contact form:', err && err.name, why);
+    if (/activat/i.test(why)) {
+      showMsg(false, 'The contact form is still being set up, so this message was not delivered. Please <a href="' + link + '">send it by email</a> to ' + TO + ' for now.');
+    } else if (err && err.name === 'AbortError') {
+      showMsg(false, 'The mail service did not respond in time. Please <a href="' + link + '">send it by email</a> to ' + TO + ', or message me on WhatsApp.');
+    } else {
+      showMsg(false, 'Sorry, the message could not be sent right now. Please <a href="' + link + '">send it by email</a> to ' + TO + ', or message me on WhatsApp.');
+    }
     btn.disabled = false; btn.textContent = 'Send message';
   } finally { clearTimeout(timer); }
 });
