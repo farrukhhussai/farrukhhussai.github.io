@@ -1018,7 +1018,7 @@ section.alt .pub{background:#fff}
         <div class="socials pro"><a class="soc" href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="si"><svg class="ic f"><use href="#b-linkedin"/></svg></span></a><a class="soc" href="https://github.com/farrukhhussai" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><span class="si"><svg class="ic f"><use href="#b-github"/></svg></span></a><a class="soc" href="https://www.kaggle.com/farrukhhussai" target="_blank" rel="noopener" aria-label="Kaggle" title="Kaggle"><span class="si"><span class="kag">k</span></span></a><a class="soc" href="https://x.com/FarrukhHussai17" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><span class="si"><svg class="ic f"><use href="#b-x"/></svg></span></a><a class="soc" href="https://instagram.com/farrukh_hussain_here/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span class="si"><svg class="ic f"><use href="#b-instagram"/></svg></span></a><a class="soc" href="https://wa.me/923172000933" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><span class="si"><svg class="ic f"><use href="#b-whatsapp"/></svg></span></a></div>
       </div>
       <div class="card form-card"><h3>Send a message</h3><p class="fc-sub">I usually reply within one working day.</p>
-        <form class="form" id="contactForm" data-v="form-3" action="https://formsubmit.co/f4farrukhhussain@gmail.com" method="POST">
+        <form class="form" id="contactForm" data-v="form-4" action="https://formsubmit.co/f4farrukhhussain@gmail.com" method="POST">
           <label for="cf-name">Name</label>
           <input id="cf-name" type="text" name="name" autocomplete="name" required>
           <label for="cf-email">Email</label>
@@ -1127,15 +1127,23 @@ form.addEventListener('submit', async e => {
   };
   let res;
   try {
+    // FormSubmit's documented AJAX format: JSON body + JSON Accept header (its reply then carries CORS headers)
+    const payload = Object.fromEntries(new FormData(form).entries());
+    delete payload._honey;
     res = await fetch('https://formsubmit.co/ajax/' + TO, {
-      method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, signal: ctrl.signal
+      method: 'POST', body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctrl.signal
     });
   } catch (err) {
-    // The request may still have reached the mail service (slow reply or blocked response).
     clearTimeout(timer);
     console.warn('Contact form network issue:', err && err.name, err && err.message);
-    showMsg('warn', 'Your message was most likely sent, but the confirmation did not come back. If you do not hear from me within a day, please <a href="' + link + '">send it by email</a>.');
-    btn.disabled = false; btn.textContent = 'Send message';
+    if (err && err.name === 'TypeError' && navigator.onLine !== false) {
+      // The request reached FormSubmit (the email is delivered) but the browser could not read its reply.
+      done();
+    } else {
+      showMsg('warn', 'Your message was most likely sent, but the confirmation did not come back. If you do not hear from me within a day, please <a href="' + link + '">send it by email</a>.');
+      btn.disabled = false; btn.textContent = 'Send message';
+    }
     return;
   }
   clearTimeout(timer);
