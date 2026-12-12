@@ -280,7 +280,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="two">
       <div class="card">
         <p>I spent four and a half years as the electrical and instrumentation engineer of a continuous BOPP film plant in Balochistan, keeping Siemens S5/S7 PLCs, DC drives, MCCs and process instruments running 24/7. During that time the plant had no unplanned production shutdowns, and I raised its power factor from 0.78 to 0.96 with capacitor bank integration. I also took part in the upgrade of the plant's process control system and drives with Br&uuml;ckner Servtec GmbH, Germany.</p>
-        <p>I then worked six years as an MEP electrical design engineer at FND Private Limited in Karachi, designing MV/LV distribution, protection, lighting, fire alarm and standby power for commercial, institutional, industrial and hospitality buildings, and integrating BMS with HVAC systems.</p>
+        <p>I then joined FND Private Limited in Karachi as an MEP electrical design engineer (2017 to 2023, and again since December 2025), designing MV/LV distribution, protection, lighting, fire alarm and standby power for commercial, institutional, industrial and hospitality buildings, and integrating BMS with HVAC systems.</p>
         <p>Along the way I completed a Postgraduate Diploma in Data Science with AI at NED University and a Master of Engineering in Electrical and Computer Engineering at the University of Windsor. Today I publish open-source projects that apply machine learning to electrical problems and take part in Kaggle competitions.</p>
       </div>
       <div class="card">
@@ -353,12 +353,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
     <div class="job">
       <div class="job-meta">
-        <div class="date">Oct 2017 &ndash; Jul 2023</div>
+        <div class="date">Dec 2025 &ndash; Present</div>
+        <div class="loc" style="font-weight:600">also Oct 2017 &ndash; Jul 2023</div>
         <div class="co">FND Private Limited</div>
         <div class="loc">HVAC &amp; Electrical Consulting Engineers<br>Karachi, Pakistan</div>
       </div>
       <div>
-        <h3>Electrical Engineer, MEP Design</h3>
+        <h3>Electrical Engineer (Consultant)</h3>
         <ul>
           <li>Designed MV and LV power distribution for commercial, institutional, industrial and hospitality buildings, from concept to construction drawings</li>
           <li>Prepared load calculations, load schedules, cable sizing, single-line diagrams and AutoCAD layouts, and reviewed protection coordination</li>
@@ -430,10 +431,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="proj"><h4>Retail sales forecasting</h4><p>Global gradient boosting model for 10 stores, 28 days ahead, with holiday, promotion, lag and rolling features and leakage-free validation.</p><div class="result">WAPE 4.2% vs 9.6% baseline</div><div class="proj-foot"><div class="chips"><span class="chip">Forecasting</span></div><a class="code-link" href="https://github.com/farrukhhussai/data-science-ml-projects/tree/main/06-retail-sales-forecasting" target="_blank" rel="noopener">View code &rarr;</a></div></div>
     </div>
 
-    <h3 class="sub">Academic projects</h3>
+    <h3 class="sub">MEng projects, University of Windsor</h3>
     <div class="proj-grid">
-      <div class="proj"><h4>Smart parking management system (MEng)</h4><p>Modelled sensing, occupancy logic and space allocation in MATLAB and evaluated the design by simulation.</p><div class="proj-foot"><div class="chips"><span class="chip">MATLAB</span><span class="chip">Simulation</span></div></div></div>
-      <div class="proj"><h4>FPGA convolutional encoder and CNC motion control (BE)</h4><p>Rate 3/4 convolutional encoder on a Xilinx FPGA, and AVR-based motion control for a CNC milling machine written in C++.</p><div class="proj-foot"><div class="chips"><span class="chip">FPGA</span><span class="chip">Embedded C++</span></div></div></div>
+      <div class="proj"><h4>Battery fuel gauge</h4><p>MATLAB fuel gauge: capacity from Coulomb counting, pseudo-OCV modelling of the OCV&ndash;SOC curve, internal resistance estimation, SOC tracking and time-to-shutdown prediction. Individual project, Advanced Energy Storage Systems (course grade 90%).</p><div class="result">Capacity estimated at 3.97 Ah</div><div class="proj-foot"><div class="chips"><span class="chip">MATLAB</span><span class="chip">Battery management</span></div></div></div>
+      <div class="proj"><h4>OCV modelling of an LFP battery</h4><p>Fitted and compared OCV&ndash;SOC models from measured voltage and current data; selected the Combined+3 model for SOC estimation by highest R&sup2;. Team of 4, Advanced Energy Storage Systems.</p><div class="proj-foot"><div class="chips"><span class="chip">MATLAB</span><span class="chip">SOC estimation</span></div></div></div>
+      <div class="proj"><h4>Single Active Bridge DC&ndash;DC converter</h4><p>Simulink model of the full-bridge inverter, compensation, high-frequency transformer, rectifier and control; CCM and DCM analysis and comparison with the Dual Active Bridge for EV fast charging. Team of 4, EV Power Conversion.</p><div class="proj-foot"><div class="chips"><span class="chip">Simulink</span><span class="chip">Power electronics</span></div></div></div>
+      <div class="proj"><h4>Age and gender detection for connected autonomous vehicles</h4><p>CNN-based passenger profiling with a live camera demo for child-safety and elderly-assistance use cases. Team project, Nov 2024.</p><div class="result">93% gender accuracy, 85% age accuracy</div><div class="proj-foot"><div class="chips"><span class="chip">CNN</span><span class="chip">Computer vision</span></div></div></div>
+      <div class="proj"><h4>Smart parking management system</h4><p>MATLAB and Arduino UNO system with occupancy logic, LCD messages, servo arm barrier and traffic lights. Team of 3, Computational Methods and Modeling for Engineers, Summer 2024.</p><div class="proj-foot"><div class="chips"><span class="chip">MATLAB</span><span class="chip">Arduino</span></div></div></div>
+      <div class="proj"><h4>Survey paper: VANETs and 5G integration</h4><p>Review of 5G cellular V2X for vehicular networks: handoff and mobility management (MEC, network slicing, AI-based prediction) and data security (blockchain, federated learning). Team of 3, Wireless Communication Systems.</p><div class="proj-foot"><div class="chips"><span class="chip">5G V2X</span><span class="chip">Literature review</span></div></div></div>
+    </div>
+
+    <h3 class="sub">Earlier academic projects</h3>
+    <div class="proj-grid">
+      <div class="proj"><h4>Low-cost CNC milling machine (BEng final-year project, Team Lead)</h4><p>Funded project given to a team of three selected students. Designed the mechanical structure, UCN-5804 stepper motor drivers and ATmega16 firmware (C++ and assembly, AVR Studio), plus a Visual Basic GUI that sends AutoCAD 2D shapes to the machine over serial. The finished machine was handed over to Hamdard University.</p><div class="proj-foot"><div class="chips"><span class="chip">ATmega16</span><span class="chip">Stepper drives</span><span class="chip">Visual Basic</span></div></div></div>
+      <div class="proj"><h4>PG Diploma, NED University (2021&ndash;2022)</h4><p>Real-time gender and age detection with OpenCV and CNNs (capstone); analysis of ICU admission data for healthcare; US Accidents dashboard in Power BI; K-Nearest Neighbours on the Iris dataset.</p><div class="proj-foot"><div class="chips"><span class="chip">Python</span><span class="chip">Power BI</span></div></div></div>
+      <div class="proj"><h4>Other BEng projects, Hamdard University</h4><p>Rate 3/4 convolutional encoder on a Xilinx FPGA; PWM speed and direction control of a DC motor; op-amp battery voltage level indicator.</p><div class="proj-foot"><div class="chips"><span class="chip">FPGA</span><span class="chip">Microcontrollers</span></div></div></div>
+      <div class="proj"><h4>Implementation of AES (MEng)</h4><p>Advanced Encryption Standard with a modified S-box implemented in Python, including the key schedule and round-by-round output. Individual project, Data Security and Cryptography.</p><div class="proj-foot"><div class="chips"><span class="chip">Python</span><span class="chip">Cryptography</span></div></div></div>
     </div>
 
     <h3 class="sub" id="kaggle">Kaggle competitions</h3>
@@ -476,7 +489,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         <div class="when"><b>Sept 2022</b><span>Completed</span></div>
       </div>
       <div class="edu">
-        <div><h4>Bachelor of Engineering, Electronics</h4><div class="school">Hamdard University, Karachi</div><div class="detail">Final-year work on an FPGA convolutional encoder and microcontroller-based CNC control.</div></div>
+        <div><h4>Bachelor of Engineering, Electronic Engineering</h4><div class="school">Hamdard University, Karachi</div><div class="detail">Highest grades: Electromagnetic Field Theory (A+), Probability and Statistics (A+), Opto-Electronics (A+), Electrical Machines (A), Digital Control Systems (A), Communication Systems (A). Final-year project: low-cost CNC milling machine (team lead).</div></div>
         <div class="when"><b>Mar 2013</b><span>Completed</span></div>
       </div>
     </div>
@@ -484,6 +497,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <h3 class="sub">Certifications &amp; membership</h3>
     <div class="cert-grid">
       <div class="cert"><b>Registered Engineer</b><span>Pakistan Engineering Council &middot; PEC/ELECTRO/19926</span></div>
+      <div class="cert"><b>IEEE Member</b><span>Institute of Electrical and Electronics Engineers &middot; 2021</span></div>
+      <div class="cert"><b>AVR Microcontroller Programming and Interfacing</b><span>Star Engineering, Karachi &middot; Oct 2011 &middot; 2 months</span></div>
       <div class="cert"><b>Electric Power Systems</b><span>University at Buffalo (SUNY), Coursera &middot; Apr 2023</span><a href="https://coursera.org/verify/SC9C5C3M8E9X" target="_blank" rel="noopener">Verify &rarr;</a></div>
       <div class="cert"><b>Introduction to Power Electronics</b><span>University of Colorado Boulder, Coursera &middot; Apr 2023</span><a href="https://coursera.org/verify/PZ7454RJH8N7" target="_blank" rel="noopener">Verify &rarr;</a></div>
       <div class="cert"><b>Machine Learning for All</b><span>University of London, Coursera &middot; Mar 2023</span><a href="https://coursera.org/verify/ZTZV7ASJNQUQ" target="_blank" rel="noopener">Verify &rarr;</a></div>
