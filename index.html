@@ -26,7 +26,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65}
 a{color:var(--accent)}
 h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;color:var(--navy);line-height:1.2}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 48px}
 
 /* NAV */
 nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -53,18 +53,18 @@ nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-f
 
 /* HERO */
 .hero{background:linear-gradient(135deg,#0b2545 0%,#13315c 60%,#13505b 100%);color:var(--light);padding:72px 0 64px}
-.hero-grid{display:grid;grid-template-columns:1fr 260px;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:72px;align-items:center}
 .tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:100px;font-size:.78rem;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff}
 .pill .dot{width:7px;height:7px;border-radius:50%;background:#4ade80}
 .hero h1{color:#fff;font-size:clamp(2.4rem,5vw,3.4rem);margin-bottom:8px}
 .hero-title{font-size:1.12rem;font-weight:600;color:#cfe3ea;margin-bottom:18px}
-.hero p.lead{font-size:1.02rem;color:#dbe4ee;max-width:620px;margin-bottom:28px}
+.hero p.lead{font-size:1.08rem;color:#dbe4ee;max-width:780px;margin-bottom:28px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .hero-links{display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem}
 .hero-links a{color:#cfe3ea;text-decoration:none;border-bottom:1px solid rgba(207,227,234,.35)}
 .hero-links a:hover{color:#fff;border-color:#fff}
-.photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:14px;border:4px solid rgba(255,255,255,.15);box-shadow:0 20px 40px rgba(0,0,0,.25);display:block}
+.photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:14px;border:4px solid rgba(255,255,255,.15);box-shadow:0 20px 40px rgba(0,0,0,.25);display:block}
 
 /* STATS */
 .stats{background:#fff;border-bottom:1px solid var(--line)}
@@ -79,7 +79,7 @@ section{padding:72px 0}
 section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .eyebrow{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 h2.title{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:12px}
-.intro{color:var(--muted);max-width:720px;margin-bottom:36px}
+.intro{color:var(--muted);max-width:900px;margin-bottom:36px}
 h3.sub{font-size:1.2rem;margin:40px 0 16px;display:flex;align-items:center;gap:12px}
 h3.sub::after{content:'';flex:1;height:1px;background:var(--line)}
 
@@ -115,7 +115,7 @@ section.alt .card{background:var(--bg)}
 .chip{font-size:.75rem;padding:3px 10px;border-radius:100px;background:#eef2f7;color:var(--navy2);border:1px solid #dde4ee}
 
 /* PROJECTS */
-.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column}
 section.alt .proj{background:var(--bg)}
 .proj h4{font-family:'Source Serif 4',serif;font-size:1.04rem;color:var(--navy);margin-bottom:6px;line-height:1.3}
@@ -128,7 +128,7 @@ section.alt .proj{background:var(--bg)}
 .repo-line{color:var(--muted);font-size:.93rem;margin:-6px 0 16px}
 
 /* KAGGLE */
-.kaggle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.kaggle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .kg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .kg .yr{font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
 .kg h4{font-family:'Source Serif 4',serif;color:var(--navy);font-size:1.05rem;margin:4px 0 6px}
@@ -149,6 +149,15 @@ section.alt .skill-group{background:var(--bg)}
 .edu .when b{display:block;color:var(--navy)}
 .edu .when span{color:var(--muted);font-size:.85rem}
 .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* CV DROPDOWN */
+.cv-menu{position:relative}
+.cv-menu summary{list-style:none;cursor:pointer}
+.cv-menu summary::-webkit-details-marker{display:none}
+.cv-menu summary::after{content:"\25BE";margin-left:2px;font-size:.75em}
+.cv-drop{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(11,37,69,.15);min-width:250px;padding:6px;z-index:60}
+.cv-drop a{display:block;padding:10px 12px;border-radius:7px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.9rem}
+.cv-drop a span{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.cv-drop a:hover{background:var(--accent-soft)}
 .cert{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:.88rem}
 .cert b{display:block;color:var(--navy);line-height:1.35;margin-bottom:3px}
 .cert span{color:var(--muted);display:block}
@@ -179,6 +188,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .nav-links a{display:block;padding:10px 28px}
   .menu-btn{display:block}
   .nav-cta .btn-ghost{display:none}
+  .wrap{padding:0 28px}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .kaggle-grid{grid-template-columns:repeat(2,1fr)}
   .hero-grid,.two,.contact-grid{grid-template-columns:1fr}
   .hero-grid .photo-wrap{max-width:170px;order:-1}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -210,7 +222,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="assets/cv/Farrukh_Hussain_CV.pdf" class="btn btn-primary btn-sm" download>Download CV</a>
+      <details class="cv-menu" id="cvMenu">
+        <summary class="btn btn-primary btn-sm">Download CV</summary>
+        <div class="cv-drop">
+          <a href="assets/cv/Farrukh_Hussain_CV.pdf" download>Industry CV<span>For engineering jobs</span></a>
+          <a href="assets/cv/Farrukh_Hussain_Academic_CV.pdf" download>Academic CV<span>For MASc / PhD applications</span></a>
+        </div>
+      </details>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
     </div>
   </div>
@@ -238,7 +256,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       </div>
     </div>
     <div class="photo-wrap">
-      <img src="assets/img/farrukh-hussain.jpg" alt="Portrait of Farrukh Hussain" class="photo" width="575" height="902">
+      <img src="assets/img/farrukh-hussain.jpg" alt="Portrait of Farrukh Hussain" class="photo" width="640" height="800">
     </div>
   </div>
 </header>
@@ -531,6 +549,10 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   navLinks.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
 }));
+
+// Close CV menu on outside click
+const cvMenu = document.getElementById('cvMenu');
+document.addEventListener('click', e => { if (!cvMenu.contains(e.target)) cvMenu.removeAttribute('open'); });
 
 // Contact form (FormSubmit AJAX endpoint)
 const form = document.getElementById('contactForm');
