@@ -189,12 +189,7 @@ section > .wrap > p.intro{text-align:center;margin:0 auto 40px;max-width:820px;f
 .ic.f{fill:currentColor;stroke:none}
 .socials{display:flex;gap:10px;flex-wrap:wrap}
 .soc{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;text-decoration:none}
-.hero .soc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff}
-.hero .soc:hover{background:#fff;color:var(--navy);transform:translateY(-2px)}
-.contact-grid .soc{background:var(--accent-soft);color:var(--navy);border:1px solid #cfe0f5}
-.contact-grid .soc:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
 .kag{font:700 17px/1 Arial,sans-serif}
-.hero-meta{display:flex;align-items:center;gap:8px;color:#cfe0f5;font-size:.92rem;margin-top:14px}
 /* CONTACT */
 .contact-list li{align-items:center;gap:14px}
 .cicon{width:42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -229,7 +224,105 @@ section > .wrap > p.intro{text-align:center;margin:0 auto 40px;max-width:820px;f
 .gban .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:10px}
 .gban.elec .tag{background:rgba(240,165,0,.2);color:#ffd166;border:1px solid rgba(240,165,0,.5)}
 .gban.ai .tag{background:rgba(124,108,255,.25);color:#c7d2fe;border:1px solid rgba(165,180,252,.5)}
-footer .credit{display:block;margin-top:6px;font-size:.75rem;color:#8ea2bd}
+
+/* ===== 3D POLISH ===== */
+:root{--sh1:0 1px 2px rgba(10,31,60,.05),0 4px 10px -2px rgba(10,31,60,.06),0 14px 28px -14px rgba(10,31,60,.22);
+ --sh2:0 2px 4px rgba(10,31,60,.06),0 14px 26px -8px rgba(10,31,60,.18),0 30px 50px -24px rgba(10,31,60,.35)}
+.card,.rq,.job,.skill-group,.edu,.cert,.proj,.callout{box-shadow:var(--sh1);transition:transform .25s ease,box-shadow .25s ease}
+.rq:hover,.job:hover,.skill-group:hover,.edu:hover,.cert:hover,.proj:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.proj-grid,.research-grid,.cert-grid,.skills-grid{perspective:1200px}
+.proj{transform-style:preserve-3d;will-change:transform}
+.btn{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 10px -3px rgba(10,31,60,.35);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-accent{background:linear-gradient(180deg,#1e78d6,#1258a8)}
+.btn-primary{background:linear-gradient(180deg,#16365f,#0a1f3c)}
+.photo-wrap{perspective:900px}
+.photo{transform:rotateY(-8deg) rotateX(3deg);box-shadow:-18px 26px 50px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);transition:transform .5s ease}
+.photo-wrap:hover .photo{transform:rotateY(0) rotateX(0)}
+.stat b{background:linear-gradient(180deg,#1565c0,#0a1f3c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.stat{transition:background .2s}.stat:hover{background:#f7faff}
+
+/* live badge */
+.live-badge{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:9px 16px 9px 14px;border-radius:100px;background:linear-gradient(180deg,rgba(34,197,94,.22),rgba(34,197,94,.1));border:1px solid rgba(74,222,128,.55);color:#dcfce7;font-weight:700;font-size:.92rem;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 6px 18px -6px rgba(34,197,94,.55);animation:glow 2.4s ease-in-out infinite}
+.live-badge .lb-sep{width:1px;height:14px;background:rgba(220,252,231,.4)}
+.live-badge .lb-sub{font-weight:500;color:#bbf7d0}
+.pulse{position:relative;width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #4ade80}
+.pulse::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid #4ade80;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.9);opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 6px 18px -6px rgba(34,197,94,.45)}50%{box-shadow:0 6px 26px -4px rgba(34,197,94,.85)}}
+
+/* 3D icon tiles (shared) */
+.sec-ic,.sub-ic,.t3d,.pban .bi,.soc{position:relative;display:inline-flex;align-items:center;justify-content:center;color:#fff;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -4px 6px rgba(0,0,0,.22),0 6px 0 -1px var(--edge,#0b3d7a),0 12px 20px -6px rgba(10,31,60,.45)}
+.sec-ic::before,.sub-ic::before,.t3d::before{content:'';position:absolute;left:12%;right:12%;top:6%;height:38%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.sec-ic .ic,.sub-ic .ic,.t3d .ic{filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));position:relative}
+.blue{background:linear-gradient(145deg,#4f9cf0,#1565c0 55%,#0d3f86);--edge:#0b326b}
+.violet{background:linear-gradient(145deg,#a99cff,#6d5cf5 55%,#4330c9);--edge:#33249c}
+.amber{background:linear-gradient(145deg,#ffd166,#f0a500 55%,#c27c00);--edge:#9a6200}
+.teal{background:linear-gradient(145deg,#5eead4,#0d9488 55%,#0f766e);--edge:#0b5c55}
+.green{background:linear-gradient(145deg,#6ee7a0,#22a55a 55%,#15803d);--edge:#106a31}
+.li{background:linear-gradient(145deg,#4aa3e6,#0a66c2 55%,#084e96);--edge:#063d75}
+.sub-ic.kg{background:linear-gradient(145deg,#7fdcff,#20beff 55%,#0a8fc7);--edge:#07729f}
+.sec-ic{width:64px;height:64px;border-radius:18px;margin:0 auto 16px;display:flex;transform:perspective(300px) rotateX(14deg);animation:float 3.6s ease-in-out infinite}
+.sec-ic .ic{width:30px;height:30px;stroke-width:2}
+.sec-ic .ring,.sub-ic .ring{position:absolute;inset:-7px;border-radius:22px;border:2px solid currentColor;opacity:0;animation:ring 2.8s ease-out infinite}
+.sec-ic.blue .ring{color:#1565c0}.sec-ic.violet .ring{color:#6d5cf5}.sec-ic.amber .ring,.sub-ic.amber .ring{color:#f0a500}
+@keyframes float{0%,100%{transform:perspective(300px) rotateX(14deg) translateY(0)}50%{transform:perspective(300px) rotateX(14deg) translateY(-6px)}}
+@keyframes ring{0%{transform:scale(.85);opacity:.7}80%,100%{transform:scale(1.25);opacity:0}}
+.sub-ic{width:40px;height:40px;border-radius:12px;flex-shrink:0;--edge:#9a6200}
+.sub-ic .ic{width:21px;height:21px}
+.sub-ic .ring{border-radius:15px;inset:-5px}
+.sub-ic.sm{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 5px rgba(0,0,0,.2),0 4px 0 -1px var(--edge),0 8px 14px -5px rgba(10,31,60,.4)}
+.sub-ic.sm .ic{width:18px;height:18px}
+.sub-ic .kag{color:#fff;font-size:19px;position:relative;text-shadow:0 2px 1px rgba(0,0,0,.25)}
+.pban .bi{border:none!important;--edge:rgba(0,0,0,.35)}
+.proj.elec .pban .bi{background:linear-gradient(145deg,#ffd166,#f0a500 55%,#b87500);color:#1a1200}
+.proj.ai .pban .bi{background:linear-gradient(145deg,#b3a8ff,#7c6cff 55%,#4330c9);color:#fff}
+.proj.kgl .pban .bi{background:linear-gradient(145deg,#8be3ff,#20beff 55%,#0a8fc7);color:#04293a}
+.pban .bi .ic{filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.proj:hover .pban .bi{transform:translateY(-2px) rotate(-4deg)}
+.pban .bi{transition:transform .25s}
+.proj.kgl{border-top:3px solid #20beff}
+.proj.kgl .pban{background:linear-gradient(90deg,rgba(4,41,58,.94) 0,rgba(4,41,58,.6) 55%,rgba(4,41,58,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='100' viewBox='0 0 120 100'%3E%3Cg stroke='%23a5b4fc' stroke-opacity='.35' stroke-width='1'%3E%3Cpath d='M15 20L60 15M15 20L60 50M15 20L60 85M15 50L60 15M15 50L60 50M15 50L60 85M15 80L60 15M15 80L60 50M15 80L60 85M60 15L105 35M60 50L105 35M60 85L105 35M60 15L105 70M60 50L105 70M60 85L105 70'/%3E%3C/g%3E%3Cg fill='%2367e8f9' fill-opacity='.7'%3E%3Ccircle cx='15' cy='20' r='4'/%3E%3Ccircle cx='15' cy='50' r='4'/%3E%3Ccircle cx='15' cy='80' r='4'/%3E%3Ccircle cx='60' cy='15' r='4'/%3E%3Ccircle cx='60' cy='50' r='4'/%3E%3Ccircle cx='60' cy='85' r='4'/%3E%3Ccircle cx='105' cy='35' r='4'/%3E%3Ccircle cx='105' cy='70' r='4'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#04293a,#0b5e86)}
+.kaggle-grid.proj-grid{grid-template-columns:repeat(4,1fr)}
+
+/* social 3D buttons */
+.soc{width:44px;height:44px;border-radius:12px;--edge:rgba(0,0,0,.35);transition:transform .18s,box-shadow .18s}
+.soc:hover{transform:translateY(-3px)}
+.soc:nth-child(1){background:linear-gradient(145deg,#4aa3e6,#0a66c2 60%,#084e96)}
+.soc:nth-child(2){background:linear-gradient(145deg,#5b6472,#24292f 60%,#0d1117)}
+.soc:nth-child(3){background:linear-gradient(145deg,#8be3ff,#20beff 60%,#0a8fc7)}
+.soc:nth-child(4){background:linear-gradient(145deg,#4b4b4b,#111 60%,#000)}
+.soc:nth-child(5){background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)}
+.soc:nth-child(6){background:linear-gradient(145deg,#6ee7a0,#25d366 60%,#128c4a)}
+.soc .ic{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+
+/* contact card */
+.contact-grid{grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch}
+.contact-card{position:relative;overflow:hidden;border-radius:18px;padding:34px 34px 30px;color:#e2eaf5;background:radial-gradient(circle at 100% 0,rgba(240,165,0,.18),transparent 45%),radial-gradient(circle at 0 100%,rgba(124,108,255,.2),transparent 50%),linear-gradient(150deg,#0f2d55,#0a1f3c 60%,#081833);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.08)}
+.contact-card h3{color:#fff;font-size:1.55rem}
+.cc-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.live-badge.dark{margin-top:0;font-size:.8rem;padding:6px 13px 6px 11px}
+.cc-intro{color:#b9c9de;font-size:.95rem;margin:10px 0 22px}
+.cc-list{list-style:none;display:grid;gap:10px;margin-bottom:24px}
+.cc-list a,.cc-list li>div{display:flex;align-items:center;gap:16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);text-decoration:none;color:inherit;transition:background .2s,transform .2s,border-color .2s}
+.cc-list a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);transform:translateX(4px)}
+.t3d{width:46px;height:46px;border-radius:13px;flex-shrink:0}
+.t3d .ic{width:22px;height:22px}
+.cc-list .lbl{display:block;font-size:.7rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8fa6c4}
+.cc-list .val{display:block;font-size:1rem;font-weight:600;color:#fff;word-break:break-word}
+.contact-card .follow{color:#8fa6c4;margin:0 0 12px}
+.form-card{border-radius:18px;padding:32px 32px 28px}
+.form-card h3{font-size:1.4rem;margin-bottom:2px}
+.fc-sub{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+
+/* education year */
+.edu{align-items:center}
+.edu .when b{font-family:'Source Serif 4',serif;font-size:1.5rem;color:#fff;background:linear-gradient(145deg,#4f9cf0,#1565c0 55%,#0d3f86);padding:8px 18px;border-radius:12px;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 5px 0 -1px #0b326b,0 10px 18px -6px rgba(10,31,60,.45)}
+
+@media (prefers-reduced-motion:reduce){.sec-ic,.sec-ic .ring,.sub-ic .ring,.pulse::after,.live-badge{animation:none}}
+@media(max-width:1200px){.kaggle-grid.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.kaggle-grid.proj-grid{grid-template-columns:1fr}.contact-card,.form-card{padding:24px 20px}.photo{transform:none}.live-badge{font-size:.85rem}.cc-list .val{font-size:.9rem;word-break:normal;overflow-wrap:anywhere}.cc-list a,.cc-list li>div{gap:12px;padding:10px 12px}.t3d{width:40px;height:40px}}
 
 footer{background:var(--navy);color:#b9c6d6;text-align:center;font-size:.85rem;padding:26px 20px}
 footer a{color:#fff}
@@ -288,6 +381,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></symbol>
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 21h4L20 8l-4-4L3 17z"/><path d="m14 6 4 4"/></symbol>
 <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h8"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9S10 3 7 4.5 9 9 12 9zM12 9s2-6 5-4.5S15 9 12 9z"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 8v8M15 8v8M9 12h6"/></symbol>
 <symbol id="b-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
 <symbol id="b-github" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></symbol>
 <symbol id="b-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.849L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></symbol>
@@ -333,8 +438,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         <a href="#projects" class="btn btn-accent">View projects</a>
         <a href="mailto:f4farrukhhussain@gmail.com" class="btn btn-ghost">Email me</a>
       </div>
-      <div class="socials"><a class="soc" href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic f"><use href="#b-linkedin"/></svg></a><a class="soc" href="https://github.com/farrukhhussai" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic f"><use href="#b-github"/></svg></a><a class="soc" href="https://www.kaggle.com/farrukhhussai" target="_blank" rel="noopener" aria-label="Kaggle" title="Kaggle"><span class="kag">k</span></a><a class="soc" href="https://x.com/FarrukhHussai17" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg class="ic f"><use href="#b-x"/></svg></a><a class="soc" href="https://instagram.com/farrukh_hussain_here/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ic f"><use href="#b-instagram"/></svg></a><a class="soc" href="https://wa.me/923172000933" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="ic f"><use href="#b-whatsapp"/></svg></a></div>
-      <div class="hero-meta"><svg class="ic"><use href="#i-pin"/></svg>Karachi, Pakistan &middot; open to relocation</div>
+      <div class="live-badge"><span class="pulse"></span>Open to relocation<span class="lb-sep"></span><span class="lb-sub">Available immediately</span></div>
     </div>
     <div class="photo-wrap">
       <img src="assets/img/farrukh-hussain.jpg" alt="Portrait of Farrukh Hussain" class="photo" width="640" height="800">
@@ -356,6 +460,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
+    <div class="sec-ic blue" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-user"/></svg></div>
     <div class="eyebrow">About</div>
     <h2 class="title">Field engineer, now working with data</h2>
     <div class="two">
@@ -371,7 +476,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
           <li><b>Academia:</b> a funded MASc or PhD position in building energy systems, smart grids or control with machine learning</li>
         </ul>
         <dl class="facts">
-          <dt>Location</dt><dd>Karachi, Pakistan; open to relocation</dd>
+          <dt>Relocation</dt><dd>Open to relocation</dd>
           <dt>Availability</dt><dd>Immediate</dd>
           <dt>Membership</dt><dd>Pakistan Engineering Council (PEC/ELECTRO/19926)</dd>
           <dt>English</dt><dd>IELTS, CLB 9 (Canadian Language Benchmark)</dd>
@@ -386,6 +491,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- RESEARCH -->
 <section id="research" class="alt">
   <div class="wrap">
+    <div class="sec-ic violet" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-flask"/></svg></div>
     <div class="eyebrow">For prospective supervisors</div>
     <h2 class="title">Research interests</h2>
     <p class="intro">I want to research safe and fast-adapting reinforcement learning for building energy management: controllers that respect real equipment limits, models fitted to real BMS data, and validation that goes from simulation to hardware in the loop.</p>
@@ -416,9 +522,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="card">
         <h3>Academic record</h3>
         <dl class="facts">
-          <dt>MEng</dt><dd>University of Windsor, Aug 2025, cumulative average 76.14%</dd>
-          <dt>PG Diploma</dt><dd>NED University, Data Science with AI, Sept 2022, CGPA 3.69/4.00</dd>
-          <dt>BE</dt><dd>Hamdard University, Electronics, Mar 2013</dd>
+          <dt>MEng</dt><dd>University of Windsor, 2025, cumulative average 76.14%</dd>
+          <dt>PG Diploma</dt><dd>NED University, Data Science with AI, 2022, CGPA 3.69/4.00</dd>
+          <dt>BE</dt><dd>Hamdard University, Electronics, 2013</dd>
         </dl>
       </div>
     </div>
@@ -428,6 +534,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
+    <div class="sec-ic blue" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-brief"/></svg></div>
     <div class="eyebrow">Career</div>
     <h2 class="title">Professional experience</h2>
     <p class="intro">Ten years across building services consulting and continuous-process manufacturing in Pakistan.</p>
@@ -471,7 +578,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       </div>
     </div>
 
-    <h3 class="sub">Recognition</h3>
+    <h3 class="sub"><span class="sub-ic amber sm" aria-hidden="true"><svg class="ic"><use href="#i-trophy"/></svg></span>Recognition</h3>
     <div class="cert-grid" style="grid-template-columns:1fr 1fr">
       <div class="cert award"><b>Certificate of Appreciation, Br&uuml;ckner Servtec GmbH (Germany)</b><span>For work on the upgrade of the IPC system and DC drives, line 1186, Plastiflex Films. Dec 2015.</span></div>
       <div class="cert award"><b>Certificate of Appreciation, Ismail Industries Limited</b><span>For dedication and commitment during 2014&ndash;15, presented by the Chairman and CEO.</span></div>
@@ -482,6 +589,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- PROJECTS -->
 <section id="projects" class="alt">
   <div class="wrap">
+    <div class="sec-ic amber" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-layers"/></svg></div>
     <div class="eyebrow">Portfolio</div>
     <h2 class="title">Projects</h2>
     <p class="intro">Sixteen open-source projects with runnable Python code, plus academic work. Results come from the code and data in each repository.</p>
@@ -510,7 +618,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="proj ai"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-chart"/></svg></span>Forecasting</div><h4>Retail sales forecasting</h4><p>Global gradient boosting model for 10 stores, 28 days ahead, with holiday, promotion, lag and rolling features and leakage-free validation.</p><div class="result">WAPE 4.2% vs 9.6% baseline</div><div class="proj-foot"><div class="chips"><span class="chip">Forecasting</span></div><a class="code-link" href="https://github.com/farrukhhussai/data-science-ml-projects/tree/main/06-retail-sales-forecasting" target="_blank" rel="noopener">View code &rarr;</a></div></div>
     </div>
 
-    <h3 class="sub">MEng projects, University of Windsor</h3>
+    <h3 class="sub"><span class="sub-ic blue sm" aria-hidden="true"><svg class="ic"><use href="#i-cap"/></svg></span>MEng projects, University of Windsor</h3>
     <div class="proj-grid">
       <div class="proj elec"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-battery"/></svg></span>Energy storage</div><h4>Battery fuel gauge</h4><p>MATLAB fuel gauge: capacity from Coulomb counting, pseudo-OCV modelling of the OCV&ndash;SOC curve, internal resistance estimation, SOC tracking and time-to-shutdown prediction. Individual project, Advanced Energy Storage Systems (course grade 90%).</p><div class="result">Capacity estimated at 3.97 Ah</div><div class="proj-foot"><div class="chips"><span class="chip">MATLAB</span><span class="chip">Battery management</span></div></div></div>
       <div class="proj elec"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-battery"/></svg></span>Battery modelling</div><h4>OCV modelling of an LFP battery</h4><p>Fitted and compared OCV&ndash;SOC models from measured voltage and current data; selected the Combined+3 model for SOC estimation by highest R&sup2;. Team of 4, Advanced Energy Storage Systems.</p><div class="proj-foot"><div class="chips"><span class="chip">MATLAB</span><span class="chip">SOC estimation</span></div></div></div>
@@ -520,7 +628,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="proj ai"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-signal"/></svg></span>Wireless networks</div><h4>Survey paper: VANETs and 5G integration</h4><p>Review of 5G cellular V2X for vehicular networks: handoff and mobility management (MEC, network slicing, AI-based prediction) and data security (blockchain, federated learning). Team of 3, Wireless Communication Systems.</p><div class="proj-foot"><div class="chips"><span class="chip">5G V2X</span><span class="chip">Literature review</span></div></div></div>
     </div>
 
-    <h3 class="sub">Earlier academic projects</h3>
+    <h3 class="sub"><span class="sub-ic blue sm" aria-hidden="true"><svg class="ic"><use href="#i-tool"/></svg></span>Earlier academic projects</h3>
     <div class="proj-grid">
       <div class="proj elec"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-tool"/></svg></span>Embedded control</div><h4>Low-cost CNC milling machine (BEng final-year project, Team Lead)</h4><p>Funded project given to a team of three selected students. Designed the mechanical structure, UCN-5804 stepper motor drivers and ATmega16 firmware (C++ and assembly, AVR Studio), plus a Visual Basic GUI that sends AutoCAD 2D shapes to the machine over serial. The finished machine was handed over to Hamdard University.</p><div class="proj-foot"><div class="chips"><span class="chip">ATmega16</span><span class="chip">Stepper drives</span><span class="chip">Visual Basic</span></div></div></div>
       <div class="proj ai"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-chart"/></svg></span>Data science</div><h4>PG Diploma, NED University (2021&ndash;2022)</h4><p>Real-time gender and age detection with OpenCV and CNNs (capstone); analysis of ICU admission data for healthcare; US Accidents dashboard in Power BI; K-Nearest Neighbours on the Iris dataset.</p><div class="proj-foot"><div class="chips"><span class="chip">Python</span><span class="chip">Power BI</span></div></div></div>
@@ -528,12 +636,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="proj ai"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-lock"/></svg></span>Cryptography</div><h4>Implementation of AES (MEng)</h4><p>Advanced Encryption Standard with a modified S-box implemented in Python, including the key schedule and round-by-round output. Individual project, Data Security and Cryptography.</p><div class="proj-foot"><div class="chips"><span class="chip">Python</span><span class="chip">Cryptography</span></div></div></div>
     </div>
 
-    <h3 class="sub" id="kaggle">Kaggle competitions</h3>
-    <div class="kaggle-grid">
-      <div class="kg"><div class="yr">2026</div><h4>Name That LLM</h4><p>18-class authorship attribution of text written by large language models. Fine-tuned a Qwen3 8B model with LoRA and blended it with stylometric and TF-IDF features (public score 0.702).</p></div>
-      <div class="kg"><div class="yr">2026 &ndash; ongoing</div><h4>Santa 2026: The Elf Calculator</h4><p>Combinatorial optimisation; building my own search-based planner.</p></div>
-      <div class="kg"><div class="yr">Ongoing</div><h4>NFL Big Data Bowl</h4><p>Analysis and modelling of player tracking data.</p></div>
-      <div class="kg"><div class="yr">Competition</div><h4>RSNA Knee Abnormality</h4><p>Medical image classification with deep learning.</p></div>
+    <h3 class="sub" id="kaggle"><span class="sub-ic kg sm" aria-hidden="true"><span class="kag">k</span></span>Kaggle competitions</h3>
+    <div class="kaggle-grid proj-grid">
+      <div class="proj kgl"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-text"/></svg></span>NLP &middot; 2026</div><h4>Name That LLM</h4><p>18-class authorship attribution of text written by large language models. Fine-tuned a Qwen3 8B model with LoRA and blended it with stylometric and TF-IDF features.</p><div class="result">Public leaderboard score: 0.702</div><div class="proj-foot"><div class="chips"><span class="chip">LoRA</span><span class="chip">Qwen3 8B</span><span class="chip">TF-IDF</span></div></div></div>
+      <div class="proj kgl"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-gift"/></svg></span>Optimisation &middot; 2026</div><h4>Santa 2026: The Elf Calculator</h4><p>Combinatorial optimisation challenge. Building my own search-based planner to improve the solution step by step.</p><div class="result">Status: in progress</div><div class="proj-foot"><div class="chips"><span class="chip">Heuristic search</span><span class="chip">Python</span></div></div></div>
+      <div class="proj kgl"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-chart"/></svg></span>Sports analytics</div><h4>NFL Big Data Bowl</h4><p>Analysis and modelling of player tracking data to understand and predict on-field movement.</p><div class="result">Status: in progress</div><div class="proj-foot"><div class="chips"><span class="chip">Tracking data</span><span class="chip">pandas</span></div></div></div>
+      <div class="proj kgl"><div class="pban"><span class="bi"><svg class="ic"><use href="#i-scan"/></svg></span>Medical imaging</div><h4>RSNA Knee Abnormality</h4><p>Medical image classification of knee scans with deep learning (convolutional neural networks).</p><div class="result">Deep learning &middot; computer vision</div><div class="proj-foot"><div class="chips"><span class="chip">CNN</span><span class="chip">Image classification</span></div></div></div>
     </div>
     <p class="repo-line" style="margin-top:16px"><a href="https://www.kaggle.com/farrukhhussai" target="_blank" rel="noopener">Kaggle profile &rarr;</a></p>
   </div>
@@ -542,6 +650,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- SKILLS -->
 <section id="skills">
   <div class="wrap">
+    <div class="sec-ic violet" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-gear"/></svg></div>
     <div class="eyebrow">Skills</div>
     <h2 class="title">Technical skills</h2>
     <div class="skills-grid" style="margin-top:28px">
@@ -556,27 +665,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- EDUCATION -->
 <section id="education" class="alt">
   <div class="wrap">
+    <div class="sec-ic blue" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-cap"/></svg></div>
     <div class="eyebrow">Qualifications</div>
     <h2 class="title">Education</h2>
     <div style="margin-top:28px">
       <div class="edu">
         <div><h4>Master of Engineering, Electrical and Computer Engineering</h4><div class="school">University of Windsor, Windsor, Ontario, Canada</div><div class="detail">Cumulative average 76.14%. Coursework: Advanced Energy Storage Systems (90%), EV Power Conversion (81%), Computational Methods and Modeling for Engineers, Engineering Mathematics.</div></div>
-        <div class="when"><b>Aug 2025</b><span>Completed</span></div>
+        <div class="when"><b>2025</b></div>
       </div>
       <div class="edu">
         <div><h4>Postgraduate Diploma, Data Science with Artificial Intelligence</h4><div class="school">NED University of Engineering and Technology, Karachi</div><div class="detail">CGPA 3.69 / 4.00. Coursework: Machine Learning, Deep Learning, Python for Data Science, Data Visualization, Capstone Project.</div></div>
-        <div class="when"><b>Sept 2022</b><span>Completed</span></div>
+        <div class="when"><b>2022</b></div>
       </div>
       <div class="edu">
         <div><h4>Bachelor of Engineering, Electronic Engineering</h4><div class="school">Hamdard University, Karachi</div><div class="detail">Highest grades: Electromagnetic Field Theory (A+), Probability and Statistics (A+), Opto-Electronics (A+), Electrical Machines (A), Digital Control Systems (A), Communication Systems (A). Final-year project: low-cost CNC milling machine (team lead).</div></div>
-        <div class="when"><b>Mar 2013</b><span>Completed</span></div>
+        <div class="when"><b>2013</b></div>
       </div>
     </div>
 
-    <h3 class="sub">Certifications &amp; membership</h3>
+    <h3 class="sub"><span class="sub-ic amber" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-award"/></svg></span>Certifications &amp; membership</h3>
     <div class="cert-grid">
-      <div class="cert"><b>Registered Engineer</b><span>Pakistan Engineering Council &middot; PEC/ELECTRO/19926</span></div>
-      <div class="cert"><b>IEEE Member</b><span>Institute of Electrical and Electronics Engineers &middot; 2021</span></div>
+      <div class="cert"><b>Registered Engineer</b><span>Pakistan Engineering Council &middot; PEC/ELECTRO/19926 &middot; 2013 &ndash; Present</span></div>
+      <div class="cert"><b>IEEE Member</b><span>Institute of Electrical and Electronics Engineers &middot; 2021 &ndash; Present</span></div>
       <div class="cert"><b>AVR Microcontroller Programming and Interfacing</b><span>Star Engineering, Karachi &middot; Oct 2011 &middot; 2 months</span></div>
       <div class="cert"><b>Electric Power Systems</b><span>University at Buffalo (SUNY), Coursera &middot; Apr 2023</span><a href="https://coursera.org/verify/SC9C5C3M8E9X" target="_blank" rel="noopener">Verify &rarr;</a></div>
       <div class="cert"><b>Introduction to Power Electronics</b><span>University of Colorado Boulder, Coursera &middot; Apr 2023</span><a href="https://coursera.org/verify/PZ7454RJH8N7" target="_blank" rel="noopener">Verify &rarr;</a></div>
@@ -593,16 +703,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
+    <div class="sec-ic amber" aria-hidden="true"><span class="ring"></span><svg class="ic"><use href="#i-send"/></svg></div>
     <div class="eyebrow">Contact</div>
     <h2 class="title">Get in touch</h2>
     <p class="intro">For engineering roles, research positions or collaboration, email is the fastest way to reach me.</p>
     <div class="contact-grid">
-      <div class="card">
-        <ul class="contact-list"><li><span class="cicon"><svg class="ic"><use href="#i-mail"/></svg></span><div><span class="lbl">Email</span><a class="val" href="mailto:f4farrukhhussain@gmail.com">f4farrukhhussain@gmail.com</a></div></li><li><span class="cicon"><svg class="ic"><use href="#i-phone"/></svg></span><div><span class="lbl">Phone</span><a class="val" href="tel:+923172000933">+92 317 200 0933</a></div></li><li><span class="cicon"><svg class="ic f"><use href="#b-whatsapp"/></svg></span><div><span class="lbl">WhatsApp</span><a class="val" href="https://wa.me/923172000933" target="_blank" rel="noopener">+92 317 200 0933</a></div></li><li><span class="cicon"><svg class="ic f"><use href="#b-linkedin"/></svg></span><div><span class="lbl">LinkedIn</span><a class="val" href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener">farrukh-hussain-14415647</a></div></li><li><span class="cicon"><svg class="ic"><use href="#i-pin"/></svg></span><div><span class="lbl">Location</span><span class="val">Karachi, Pakistan &middot; open to relocation worldwide</span></div></li></ul>
-        <div class="follow">Follow me</div>
+      <div class="contact-card">
+        <div class="cc-head"><h3>Let&rsquo;s work together</h3><div class="live-badge dark"><span class="pulse"></span>Available now<span class="lb-sep"></span><span class="lb-sub">Open to relocation</span></div></div>
+        <p class="cc-intro">Engineering roles, MASc / PhD research positions and collaboration on energy and ML projects.</p>
+        <ul class="cc-list">
+          <li><a href="mailto:f4farrukhhussain@gmail.com"><span class="t3d blue"><svg class="ic"><use href="#i-mail"/></svg></span><span><span class="lbl">Email</span><span class="val">f4farrukhhussain@gmail.com</span></span></a></li>
+          <li><a href="tel:+923172000933"><span class="t3d teal"><svg class="ic"><use href="#i-phone"/></svg></span><span><span class="lbl">Phone</span><span class="val">+92 317 200 0933</span></span></a></li>
+          <li><a href="https://wa.me/923172000933" target="_blank" rel="noopener"><span class="t3d green"><svg class="ic f"><use href="#b-whatsapp"/></svg></span><span><span class="lbl">WhatsApp</span><span class="val">+92 317 200 0933</span></span></a></li>
+          <li><a href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener"><span class="t3d li"><svg class="ic f"><use href="#b-linkedin"/></svg></span><span><span class="lbl">LinkedIn</span><span class="val">farrukh-hussain-14415647</span></span></a></li>
+          <li><div><span class="t3d amber"><svg class="ic"><use href="#i-globe"/></svg></span><span><span class="lbl">Availability</span><span class="val">Immediate &middot; open to relocation</span></span></div></li>
+        </ul>
+        <div class="follow">Find me online</div>
         <div class="socials"><a class="soc" href="https://www.linkedin.com/in/farrukh-hussain-14415647/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="ic f"><use href="#b-linkedin"/></svg></a><a class="soc" href="https://github.com/farrukhhussai" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="ic f"><use href="#b-github"/></svg></a><a class="soc" href="https://www.kaggle.com/farrukhhussai" target="_blank" rel="noopener" aria-label="Kaggle" title="Kaggle"><span class="kag">k</span></a><a class="soc" href="https://x.com/FarrukhHussai17" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg class="ic f"><use href="#b-x"/></svg></a><a class="soc" href="https://instagram.com/farrukh_hussain_here/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="ic f"><use href="#b-instagram"/></svg></a><a class="soc" href="https://wa.me/923172000933" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="ic f"><use href="#b-whatsapp"/></svg></a></div>
       </div>
-      <div class="card">
+      <div class="card form-card"><h3>Send a message</h3><p class="fc-sub">I usually reply within one working day.</p>
         <form class="form" id="contactForm" action="https://formsubmit.co/f4farrukhhussain@gmail.com" method="POST">
           <label for="cf-name">Name</label>
           <input id="cf-name" type="text" name="name" autocomplete="name" required>
@@ -624,7 +743,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
 <footer>
   &copy; 2026 Farrukh Hussain, MEng &middot; Electrical Engineer &middot; <a href="mailto:f4farrukhhussain@gmail.com">f4farrukhhussain@gmail.com</a>
-  <span class="credit">Background photos from Unsplash</span>
 </footer>
 
 <script>
@@ -639,6 +757,18 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   navLinks.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
 }));
+
+// Subtle 3D tilt on project cards (desktop pointer only)
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.proj').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `translateY(-4px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+    });
+    c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+  });
+}
 
 // Close CV menu on outside click
 const cvMenu = document.getElementById('cvMenu');
